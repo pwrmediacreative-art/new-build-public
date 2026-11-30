@@ -27,6 +27,7 @@ This file is the same for every AI tool. If your tool has its own notes file nex
 3. Pick the mode:
    - The message starts with `add:` and the current folder has a PROGRESS.md: **Add a feature** (`add-feature.md`).
    - No idea was given, and the current folder (or one the user names) has a PROGRESS.md: **Continue a build** (see "Picking back up" below).
+   - No idea was given and there's no PROGRESS.md here: ask one clickable question: "What's your idea?" (they type it), or continue one of the 3 most recently changed projects in the projects folder that have a PROGRESS.md.
    - Otherwise: **New idea** (Steps 1 to 8).
 
 ## New idea
