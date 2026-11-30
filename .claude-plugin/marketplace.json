@@ -1,0 +1,11 @@
+{
+  "name": "new-build",
+  "owner": { "name": "new-build" },
+  "plugins": [
+    {
+      "name": "new-build",
+      "source": "./",
+      "description": "Turn any idea into a finished, tested build on your computer."
+    }
+  ]
+}

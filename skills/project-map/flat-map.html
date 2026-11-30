@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project map</title>
+<!-- Works offline. Reads project-map-data.js (same folder), which sets window.MAP_FACTS. -->
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f6f7fb;--card:#fff;--ink:#14161f;--muted:#5b6070;--line:#d9dce6;--arrow:#7a8096;--chip:#eef0f7;
+  --ok:#15803d;--ok-bg:#dcfce7;--build:#a16207;--build-bg:#fef3c7;--bad:#b91c1c;--bad-bg:#fee2e2;--plan:#475569;--plan-bg:#e2e8f0;
+  --accent:#4f46e5;--shadow:0 1px 2px rgba(20,22,31,.06),0 4px 14px rgba(20,22,31,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1117;--card:#181b25;--ink:#eceef6;--muted:#9aa1b5;--line:#2c3142;--arrow:#7f87a0;--chip:#232837;
+  --ok:#4ade80;--ok-bg:#12301d;--build:#fbbf24;--build-bg:#33280b;--bad:#f87171;--bad-bg:#3a1515;--plan:#aab2c5;--plan-bg:#262b3a;
+  --accent:#8b8cf8;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0}
+h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:36px 0 12px}
+.sum{font-size:18px;margin:8px 0 4px}
+.upd{color:var(--muted);font-size:14px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.s-working{color:var(--ok);background:var(--ok-bg)}
+.s-building{color:var(--build);background:var(--build-bg)}
+.s-broken{color:var(--bad);background:var(--bad-bg)}
+.s-planned{color:var(--plan);background:var(--plan-bg);outline:1px dashed var(--plan);outline-offset:-1px}
+.legend b{color:var(--ink);font-weight:600}
+#msg{display:none;margin:60px auto;max-width:480px;text-align:center;padding:28px;border:1px dashed var(--line);border-radius:16px;background:var(--card);font-size:18px}
+/* the map */
+#stage{position:relative}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#lines path{fill:none;stroke:var(--arrow);stroke-width:1.6;opacity:.65;transition:opacity .15s}
+#lines text{font-size:11px;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+#lines.busy path{opacity:.28}#lines.busy text{display:none}#lines.busy.focus text.on{display:block}
+#lines.focus path,#lines.focus text{opacity:.08}
+#lines.focus .on{opacity:1}
+#lines.focus path.on{stroke:var(--accent);stroke-width:2.4}
+#lines.focus text.on{fill:var(--ink)}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 90px;align-items:start}
+.lane{margin:0}
+.lane h3{font-size:15px;margin:0 0 4px}
+.lane p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);cursor:pointer;position:relative;
+  outline:none;transition:border-color .15s,opacity .15s,transform .15s}
+.card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
+.card.dim{opacity:.35}
+.card.planned{border-style:dashed}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card h4{margin:0;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.card .what{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.card .where{margin:8px 0 0;font:12px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);background:var(--chip);padding:3px 7px;border-radius:6px;display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.card .keys{margin:8px 0 0;font-size:12px;color:var(--muted)}
+/* lists */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px;box-shadow:var(--shadow)}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.panel li:last-child{border-bottom:0}
+.panel .main{flex:1 1 260px}
+.panel .side{color:var(--muted);font-size:14px}
+.panel code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--chip);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.empty{color:var(--muted);padding:12px 0;font-size:14px}
+.note{color:var(--muted);font-size:13px;margin:8px 2px 0}
+#flowlist{display:none}
+/* phases */
+.phases{display:flex;gap:0;margin:0;padding:0;list-style:none;flex-wrap:wrap}
+.phases li{flex:1 1 180px;padding:12px 16px;border:1px solid var(--line);background:var(--card);margin:0 -1px -1px 0;font-size:14px}
+.phases li:first-child{border-radius:12px 0 0 12px}.phases li:last-child{border-radius:0 12px 12px 0}
+.phases small{display:block;font-weight:700;margin-bottom:2px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.ph-done{color:var(--muted)}.ph-done small{color:var(--ok)}
+.ph-now{background:var(--build-bg)!important;border-color:var(--build)!important;font-weight:600}.ph-now small{color:var(--build)}
+.ph-later{color:var(--muted);border-style:dashed!important}
+@media (max-width:700px){
+  #lines{display:none}
+  #flowlist{display:block}
+  .phases li,.phases li:first-child,.phases li:last-child{border-radius:0;flex-basis:100%}
+  .phases li:first-child{border-radius:12px 12px 0 0}.phases li:last-child{border-radius:0 0 12px 12px}
+  .lanes{gap:24px}.grid{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+  <div id="msg" role="status">No map data yet. Ask /new-build to draw the map.</div>
+  <div id="content" hidden>
+    <header>
+      <h1 id="name"></h1>
+      <p class="sum" id="summary"></p>
+      <p class="upd" id="updated"></p>
+      <ul class="legend" aria-label="What the colors mean">
+        <li><span class="badge s-working">&#10003; Working</span> <b>works today</b></li>
+        <li><span class="badge s-building">&#9881; Being built</span> <b>in progress</b></li>
+        <li><span class="badge s-broken">&#9888; Broken</span> <b>needs fixing</b></li>
+        <li><span class="badge s-planned">&#9675; Planned</span> <b>not started yet</b></li>
+      </ul>
+    </header>
+
+    <h2>The pieces</h2>
+    <div id="stage"><svg id="lines" aria-hidden="true"></svg><div id="lanes" class="lanes"></div></div>
+    <p class="note" id="tip">Tap a piece to highlight what it talks to.</p>
+
+    <div id="flowlist">
+      <h2>How the pieces talk</h2>
+      <div class="panel"><ul id="flowul"></ul></div>
+    </div>
+
+    <h2>What runs when</h2>
+    <div class="panel"><ul id="runs"></ul></div>
+
+    <h2>Keys this project uses</h2>
+    <div class="panel"><ul id="keys"></ul></div>
+    <p class="note">Only the names of keys are shown here, never the secret values.</p>
+
+    <h2>Phases</h2>
+    <ol class="phases" id="phases"></ol>
+  </div>
+</main>
+<script src="project-map-data.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var STATUS = { working: ['Working', '✓'], building: ['Being built', '⚙'], broken: ['Broken', '⚠'], planned: ['Planned', '○'] };
+  var LANES = [
+    ['screen', 'Screens', 'What people see and click'],
+    ['code', 'Code', 'The logic that does the thinking'],
+    ['bot', 'Bots', 'Helpers that act on their own'],
+    ['schedule', 'Timers', 'Things that start on a schedule'],
+    ['data', 'Stored info', 'Where information is kept'],
+    ['file', 'Files', 'Documents and settings'],
+    ['service', 'Outside services', 'Other companies or tools we rely on']
+  ];
+  function badge(s) { var d = STATUS[s] || ['Unknown', '?']; return '<span class="badge s-' + esc(STATUS[s] ? s : 'planned') + '">' + d[1] + ' ' + d[0] + '</span>'; }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+
+  var F = window.MAP_FACTS, pieces, ok = false;
+  try { ok = F && typeof F === 'object' && Array.isArray(F.pieces) && F.pieces.length > 0; } catch (e) { ok = false; }
+  if (!ok) { $('msg').style.display = 'block'; return; }
+
+  try {
+    pieces = F.pieces.filter(function (p) { return p && p.id; });
+    var byId = {}; pieces.forEach(function (p) { byId[p.id] = p; });
+    var links = arr(F.links).filter(function (l) { return l && byId[l.from] && byId[l.to]; });
+    var keys = arr(F.keys);
+    document.title = (F.project || 'Project') + ' – map';
+    $('name').textContent = F.project || 'Project map';
+    $('summary').textContent = F.summary || '';
+    $('updated').textContent = F.updated ? 'Last updated ' + F.updated : '';
+
+    // lanes
+    var known = LANES.map(function (l) { return l[0]; });
+    var html = '';
+    LANES.concat([['other', 'Other', '']]).forEach(function (l) {
+      var items = pieces.filter(function (p) { return l[0] === 'other' ? known.indexOf(p.kind) < 0 : p.kind === l[0]; });
+      if (!items.length) return;
+      html += '<section class="lane"><h3>' + l[1] + '</h3>' + (l[2] ? '<p>' + l[2] + '</p>' : '') + '<div class="grid">';
+      items.forEach(function (p) {
+        var mine = keys.filter(function (k) { return arr(k.used_by).indexOf(p.id) >= 0; }).map(function (k) { return k.name; });
+        html += '<article class="card ' + (p.status === 'planned' ? 'planned' : '') + '" tabindex="0" data-id="' + esc(p.id) + '">' +
+          '<div class="top"><h4>' + esc(p.name || p.id) + '</h4>' + badge(p.status) + '</div>' +
+          (p.what ? '<p class="what">' + esc(p.what) + '</p>' : '') +
+          (p.where ? '<span class="where">' + esc(p.where) + '</span>' : '') +
+          (mine.length ? '<p class="keys">Uses key: ' + mine.map(esc).join(', ') + '</p>' : '') + '</article>';
+      });
+      html += '</div></section>';
+    });
+    $('lanes').innerHTML = html;
+
+    // text version of the links (always built; shown on phones)
+    var nm = function (id) { return esc(byId[id].name || id); };
+    $('flowul').innerHTML = links.length ? links.map(function (l) {
+      return '<li><span class="main"><b>' + nm(l.from) + '</b> &rarr; <b>' + nm(l.to) + '</b></span><span class="side">' + esc(l.what || '') + '</span></li>';
+    }).join('') : '<li class="empty">No connections drawn yet.</li>';
+
+    $('runs').innerHTML = arr(F.runs).length ? arr(F.runs).map(function (r) {
+      var p = byId[r.piece];
+      return '<li><span class="main">' + esc(r.what) + '</span><span class="side"><b>' + esc(r.when) + '</b>' + (p ? ' &middot; ' + esc(p.name) : '') + '</span></li>';
+    }).join('') : '<li class="empty">Nothing runs on its own yet.</li>';
+
+    $('keys').innerHTML = keys.length ? keys.map(function (k) {
+      var u = arr(k.used_by).map(function (id) { return byId[id] ? byId[id].name : id; });
+      return '<li><span class="main"><code>' + esc(k.name) + '</code> <span class="side">for ' + esc(k.service || 'a service') + '</span></span><span class="side">' + (u.length ? 'Used by ' + u.map(esc).join(', ') : 'Not used yet') + '</span></li>';
+    }).join('') : '<li class="empty">No keys needed.</li>';
+
+    var PH = { done: 'Done', now: 'Now', later: 'Later' };
+    $('phases').innerHTML = arr(F.phases).map(function (p) {
+      var s = PH[p.status] ? p.status : 'later';
+      return '<li class="ph-' + s + '"><small>' + PH[s] + '</small>' + esc(p.name) + '</li>';
+    }).join('') || '<li class="ph-later"><small>Later</small>No phases yet.</li>';
+
+    $('content').hidden = false;
+
+    // arrows
+    var stage = $('stage'), svg = $('lines'), focus = null;
+    function draw() {
+      if (getComputedStyle(svg).display === 'none') return;
+      var box = stage.getBoundingClientRect(), out = '';
+      svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+      var def = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--arrow)" stroke="none"/></marker></defs>';
+      var rect = function (id) { var el = stage.querySelector('[data-id="' + id.replace(/"/g, '') + '"]'); if (!el) return null; var r = el.getBoundingClientRect(); return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height }; };
+      var texts = '';
+      links.forEach(function (l, i) {
+        var a = rect(l.from), b = rect(l.to); if (!a || !b || l.from === l.to) return;
+        var ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2, x1, y1, x2, y2, c1, c2;
+        if (Math.abs(bx - ax) > Math.max(a.w, b.w) * 0.5) { // different columns: side to side
+          var right = bx > ax; x1 = right ? a.x + a.w : a.x; y1 = ay; x2 = right ? b.x : b.x + b.w; y2 = by;
+          var m = Math.abs(x2 - x1) / 2; c1 = [x1 + (right ? m : -m), y1]; c2 = [x2 - (right ? m : -m), y2];
+        } else { // same column: bottom to top, bowing out to the side so it skips the cards between
+          var down = by > ay; x1 = ax; y1 = down ? a.y + a.h : a.y; x2 = bx; y2 = down ? b.y : b.y + b.h;
+          var bow = Math.abs(by - ay) > a.h * 1.8 ? 40 : 0; c1 = [x1 + bow, y1 + (down ? 20 : -20)]; c2 = [x2 + bow, y2 - (down ? 20 : -20)];
+        }
+        var mx = (x1 + 3 * c1[0] + 3 * c2[0] + x2) / 8, my = (y1 + 3 * c1[1] + 3 * c2[1] + y2) / 8;
+        var on = focus && (l.from === focus || l.to === focus) ? ' class="on"' : '';
+        out += '<path' + on + ' d="M' + x1 + ' ' + y1 + ' C' + c1[0] + ' ' + c1[1] + ' ' + c2[0] + ' ' + c2[1] + ' ' + x2 + ' ' + y2 + '" marker-end="url(#ah)"/>';
+        if (l.what) texts += '<text' + on + ' x="' + mx + '" y="' + my + '" text-anchor="middle">' + esc(l.what) + '</text>';
+      });
+      svg.innerHTML = def + out + texts;
+      svg.setAttribute('class', (links.length > 14 ? 'busy ' : '') + (focus ? 'focus' : ''));
+    }
+    function setFocus(id) {
+      focus = focus === id ? null : id;
+      var rel = {}; if (focus) { rel[focus] = 1; links.forEach(function (l) { if (l.from === focus) rel[l.to] = 1; if (l.to === focus) rel[l.from] = 1; }); }
+      Array.prototype.forEach.call(stage.querySelectorAll('.card'), function (c) { c.classList.toggle('dim', !!focus && !rel[c.getAttribute('data-id')]); });
+      draw();
+    }
+    stage.addEventListener('click', function (e) { var c = e.target.closest('.card'); if (c) setFocus(c.getAttribute('data-id')); });
+    stage.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); setFocus(e.target.getAttribute('data-id')); } });
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 80); });
+    window.addEventListener('load', draw);
+    if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(t); t = setTimeout(draw, 40); }).observe(stage);
+    draw();
+  } catch (err) {
+    $('content').hidden = true; $('msg').style.display = 'block';
+    if (window.console) console.error('Map could not be drawn:', err);
+  }
+})();
+</script>
+</body>
+</html>

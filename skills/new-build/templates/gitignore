@@ -1,0 +1,12 @@
+# Keys never go into save points
+keys.env
+.env
+.env.*
+!.env.example
+# Junk
+.DS_Store
+node_modules/
+__pycache__/
+.venv/
+dist/
+.vercel/

@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(npm install:*)", "Bash(npm i:*)", "Bash(npm ci:*)", "Bash(npm run:*)", "Bash(npm test:*)", "Bash(npm create:*)", "Bash(npm init:*)",
+      "Bash(npx:*)", "Bash(node:*)",
+      "Bash(python3:*)", "Bash(pip install:*)", "Bash(pip3 install:*)", "Bash(pytest:*)",
+      "Bash(git init:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git show:*)", "Bash(git check-ignore:*)", "Bash(git grep:*)", "Bash(git restore:*)", "Bash(git stash:*)",
+      "Bash(mkdir:*)", "Bash(mv:*)", "Bash(cp:*)", "Bash(ls:*)", "Bash(touch:*)", "Bash(open http://localhost:*)", "Bash(lsof -i:*)"
+    ],
+    "ask": [
+      "Bash(rm:*)", "Bash(rmdir:*)", "Bash(git push:*)", "Bash(git reset --hard:*)", "Bash(git clean:*)",
+      "Bash(npx vercel:*)", "Bash(vercel:*)", "Bash(npm publish:*)", "Bash(npx netlify:*)", "Bash(gh:*)",
+      "Bash(fly:*)", "Bash(flyctl:*)", "Bash(npx supabase:*)", "Bash(supabase:*)", "Bash(stripe:*)",
+      "Bash(curl:*)", "Bash(sudo:*)"
+    ],
+    "deny": [
+      "Read(./keys.env)", "Read(./.env)", "Read(./.env.*)"
+    ]
+  }
+}
