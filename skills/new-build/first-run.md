@@ -12,7 +12,9 @@ Check for each of these, quietly, and only mention what's missing:
 - **Node.js 22 or newer** (needed for web apps and for installing helper skills). If it's missing, explain it in plain words, then offer the official free installer from nodejs.org (the LTS version). The user opens the download and clicks through it. Ask before downloading anything.
 - **python3** is optional. Only mention it if a build needs it later.
 
-While a tool installs, carry on with the questions below.
+**Speed matters here.** If git or Node is missing, ask about both in one question, then start both installs **right away, before the questions**, so they download while the user answers. Say honestly: "On a brand-new Mac these two downloads take about 10 minutes; on most Macs setup takes about 5."
+
+While tools install, carry on with the questions below.
 
 ## 3. Ask (one round, clickable, recommended first)
 1. **Where should projects live?** Suggest `~/Projects`. Other options: `~/Documents/Projects` (warn it may sync to iCloud), or a folder they name.
@@ -26,7 +28,7 @@ Explain each in one line, and say that each one comes straight from the people w
 - **find-skills** finds an extra skill mid-build when one would help. `npx -y skills add vercel-labs/skills --skill find-skills -g -a claude-code -y`
 - **frontend-design** is a backup design helper. See your tool's notes for how to install it.
 
-Recommend all three. Install only the ones the user says yes to. If one fails to install, note it in the settings file and carry on. /new-build still works without them.
+First check which are already installed: look at the list of skills your tool shows you (names may have a prefix, like `something:impeccable`). Only offer the missing ones, recommending all of them, in one question. Install only the ones the user says yes to, all at once. They need Node, so wait for Node to finish installing first. If one fails to install, note it in the settings file and carry on: /new-build still works without them. If anything new was installed, tell the user to close and reopen the window once, at the very end of setup.
 
 ## 5. Save
 Write `~/.new-build/settings.json`:
