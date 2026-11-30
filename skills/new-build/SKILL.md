@@ -33,12 +33,14 @@ This file is the same for every AI tool. If your tool has its own notes file nex
 ## New idea
 
 ### 1. Worth it?
-Read `_projects.md` and `_ideas.md` in the projects folder (from settings). Also glance at the project folder names there. Then suggest one of these, with your reason, and let the user decide:
+Read `_projects.md` and `_ideas.md` in the projects folder (from settings), and look at the project folder names there. For any project that might overlap, read the top of its own notes (README, PLAN or CLAUDE.md) before judging. If the idea will likely cost more per month than the spending cap, say so now. Then ask **one** question with the choices that fit, your recommendation first:
 - **Build it** as a new project.
+- **Build it new, reusing parts of <project>**, when another project has pieces worth copying.
+- **Add to <project>**: say why it overlaps. On yes, go to that project and run **Add a feature** there.
+- **Hand it to <channel skill>**: only if settings name a `channel_skill`, that skill is installed (its name may have a prefix, like `something:autonomous-channel-builder`), and the idea is a YouTube, Instagram or TikTok channel bot.
 - **Save for later**: add a dated line to `_ideas.md` and stop. Build nothing.
-- **Add to an existing project**: if it overlaps one, say which and why. On yes, go to that project and run **Add a feature** there.
 
-If settings name a `channel_skill`, that skill is installed, and the idea is a YouTube, Instagram or TikTok channel bot: say so, and hand the idea to that skill instead (ask first).
+Only "Build it" (or "build new, reusing parts") continues with Steps 2 to 8 here. Every other choice ends this new-idea run.
 
 ### 2. Questions in rounds
 Work out every decision the build needs: who it's for, what it must do, what it looks like, where data comes from, what it costs, what accounts it needs. Ask the ones you can ask now, in one round, with recommendations. Then ask the next round based on the answers. Stop when nothing is a guess. Usually 2 to 4 rounds.
@@ -56,7 +58,7 @@ Suggest the cap from settings. Ask if this project needs a different one. List w
 List every outside account the idea needs. For each one, walk the user through getting the key, in small numbered steps, one account at a time. The user pastes each key into `keys.env` themselves, not into chat. Then you test each key with the smallest free call you can make, and report "works" or "doesn't work yet" in plain words. **Don't start building until every key works.** If an account costs money to open, that's a spending decision: ask first.
 
 ### 7. Skills
-- Check the user's installed skills first. Then search for more with find-skills if it's installed.
+- Check the user's installed skills first. Only if they don't cover a need, search for more with find-skills (if it's installed).
 - If a skill obviously fits, use it. If two compete, try both on one small piece and keep the better one.
 - Skills from outside are only suggested: explain in plain words what each does, and install only after the user says yes.
 - Anything with screens: use **Impeccable**. If it isn't installed, use **frontend-design**. If neither is, design carefully yourself and note it in SKILLS_LOG.md.

@@ -8,8 +8,9 @@ Use the AskUserQuestion tool: up to 4 questions per call, 2 to 4 options each. P
 ## Paid plan check (Step 0)
 Long builds need a paid Claude plan (Pro or Max) or a funded API account. Check quietly:
 ```bash
-grep -o '"organizationType": *"[^"]*"' ~/.claude.json; grep -o '"billingType": *"[^"]*"' ~/.claude.json; [ -n "$ANTHROPIC_API_KEY" ] && echo api-key-set
+grep -oE '"(organizationType|billingType)": *"[^"]*"' ~/.claude.json
 ```
+(If that's blocked, search `~/.claude.json` for `organizationType` with your file-search tool instead.)
 - `claude_pro`, `claude_max`, `claude_team` or `claude_enterprise`: fine. On Pro, mention that big builds may pause at the usage limit and pick back up later.
 - An API key and no plan: fine, but every step costs money. Say so and suggest a low spending cap.
 - Nothing, or a free plan: tell the user up front that /new-build needs a paid plan, and stop.
@@ -30,6 +31,7 @@ Copy `templates/claude-settings.json` to `<project>/.claude/settings.json`. In p
 - the agent can't open `keys.env`, so keys never show up in the chat.
 
 These settings apply to any Claude Code session opened **in the project folder**, including every pick-up session.
+Claude Code always asks once before saving this file. Tell the user beforehand: "You'll see one permission box for the safe-approval settings. Click Allow." If no one is there to click, carry on without it and note it in PROGRESS.md.
 
 When you show the plan (Step 8), offer two ways to run the build:
 1. **(Recommended)** Keep going in this window. For no interruptions, the user switches this window's permission mode to **Auto** (or "Accept edits") with the mode picker, which handles safe steps by itself and still stops for risky ones. You can't change the mode yourself, so tell them where it is.
