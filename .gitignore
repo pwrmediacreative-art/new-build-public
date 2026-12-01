@@ -2,3 +2,12 @@
 keys.env
 .env
 .env.*
+
+# --- added by pierce-hq backup 2026-12-01 ---
+.env*
+node_modules/
+.venv/
+dist/
+.next/
+__pycache__/
+.claude/worktrees/
