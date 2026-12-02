@@ -19,12 +19,13 @@ While tools install, carry on with the questions below.
 ## 2b. Usage saver (decide quietly from the plan check)
 If the plan check shows **Pro** (`claude_pro`), set `usage_saver: true` and tell the user in one plain line: "You're on the $20 plan, so I'll work in a way that saves your usage: cheaper helpers for simple steps, short messages, and only the add-ons you need." On Max, Team or Enterprise, leave it off. Either way the user can switch it later ("turn usage saver on/off").
 
-## 3. Ask (clickable, recommended first; questions 1-4 in one round, then 5)
+## 3. Ask (clickable, recommended first; questions 1-4 in one round, then 5-6)
 1. **Where should projects live?** Suggest `~/Projects`. Other options: `~/Documents/Projects` (warn it may sync to iCloud), or a folder they name.
-2. **How should I reach you when a build needs you?** Recommended: a note in the project folder (`NEEDS-YOU.md`). Other option: a Telegram message. That takes about 3 more minutes; see "Telegram" below.
+2. **How should I reach you when a build needs you?** Recommended for beginners: **a pop-up on your Mac** (`"ping": {"method": "mac"}`: run `osascript -e 'display notification "<message>" with title "Your build needs you" sound name "Glass"'` and also write `NEEDS-YOU.md`). Otherwise recommended: a note in the project folder (`NEEDS-YOU.md`). Other option: a Telegram message. That takes about 3 more minutes; see "Telegram" below.
 3. **Default monthly spending cap per project?** Recommended: $20. Others: $10, $50, $0 (free services only).
 4. **Do you write code yourself?** Recommended: No (everything is explained in plain words). Other: Yes (shorter, more technical updates).
 5. **Have you used Claude Code before?** Options: "Never, walk me through everything" (sets `beginner: true`: every hands-on step comes one tiny step at a time, via the new-build-help skill), "A little", "Yes, I'm comfortable". If they pick Never, use new-build-help's caveman voice for the rest of setup too.
+6. **(Only if Never or A little) Want me to teach you as we go?** Options: "Yes, short lessons" (sets `learn: true`: one plain sentence after each step and a list of new words in LEARNED.md; uses a little more of your limit), "No, just build it". Recommend Yes for Never.
 
 ## 4. Starter skill pack (ask once, install from their makers)
 Follow `skill-pack.md` (next to this file): one clickable question (Install all / Let me pick / Skip), install automatically, and walk the user through by hand, caveman style, only for any that can't install automatically. A failed install never blocks setup. The `npx` installs need Node, so wait for Node to finish first. If anything new was installed, tell the user to quit and reopen the app once, at the very end of setup.
@@ -39,6 +40,7 @@ Write `~/.new-build/settings.json`:
   "spend_cap_usd_month": 20,
   "user_codes": false,
   "beginner": false,
+  "learn": false,
   "usage_saver": false,
   "host": "vercel",
   "audit_skill": null,

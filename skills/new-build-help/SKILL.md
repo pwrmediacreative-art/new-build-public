@@ -66,6 +66,24 @@ If a key costs money with no free option, that's a spending decision: ask first.
 5. "Press **Cmd + S** to save. Close the window."
 6. Test it (the method's step 6).
 
+## Things beginners don't know to ask (bring each up at the right moment)
+- **Keep the Mac awake.** Before they walk away: "Leave your Mac open and plugged in. If it falls asleep, the build pauses (nothing is lost). I'll keep it awake while I work." Then run `caffeinate -dimsu -w <this session's process id>` in the background, or `caffeinate -dimsu -t 18000` if you can't find the process id, so the Mac stays awake only while you work.
+- **Undo is always there.** Say once, early: "You can't break anything. I save after every step. If you don't like something, just say **undo that**."
+- **Start small.** If the first idea is big, say kindly: "Love it. Let's build a tiny version first, so you see it working tonight, then grow it." Suggest the smallest piece that still feels real.
+- **Finding it again.** At the end, write in SETUP.md and say: "To see it again tomorrow: open Claude, click **Code**, open the **<project>** folder, and type **open my app**."
+- **Passwords.** "If your Mac asks for its password, that's your computer's login password. It's normal for installs. Never type a password or key into this chat. Keys go in the keys file I open for you."
+- **What a new session is.** "Each project has its own folder. To work on it, open that folder in **Code**. I remember everything through the files in it, not through old chats."
+- **Talking to Claude.** Share these once, at the end of setup: **undo that** · **explain that simply** · **show me** · **what did you just do?** · **make it look nicer** · **I'm stuck** · **save my spot, I'm done for today**. Tell them plain normal sentences work fine; there are no magic words.
+- **Stopping me.** "To stop me mid-step, click the stop button next to the typing box, or press **Esc**. Then just type what you want instead."
+
+## Teach-as-you-go (only when settings have `"learn": true`)
+They want to learn Claude while building. Keep it light, because lessons use their limit too.
+- After each phase, add **one** plain sentence to the chat: what just got built, and one new word they now know ("That's called a **database**: a spreadsheet your app can read and write.").
+- Keep a `LEARNED.md` in the project: the word, its 1-line meaning, and where it showed up in their build. Never more than 2 new words per phase.
+- When they ask "why?", answer in 2–3 sentences with an everyday comparison, then keep building.
+- At the end: "3 things you learned building this" and "a next build that would teach you one new thing" (small, doable in one sitting).
+- Never quiz them unless they ask.
+
 ## Stuck spots and how to walk them
 Use the matching one when it comes up. Same caveman rules.
 
@@ -79,11 +97,15 @@ Use the matching one when it comes up. Same caveman rules.
 **The permission box (Allow / Deny)**
 Say what this exact box does, what Allow does, what Deny does, and if it can be undone, then recommend one. They click. Never tell them to allow something you didn't explain.
 
-**Letting the build run without babysitting (permission mode)**
-1. Look under the typing box for the mode button (it may say **Manual**).
-2. Click it. Pick **Auto** (or **Accept edits**).
-3. "Now I'll do the safe steps by myself, and still stop for risky ones like deleting or spending."
-Do this before the build starts, in the same sitting as the questions and keys, so the user can walk away.
+**Switching to Auto (do this every time, right after they OK the plan)**
+Sell it first, in plain words, then walk it:
+"One last thing before you walk away. Right now I have to ask you before almost every step, so if you leave, I'll just sit here waiting. There's a setting called **Auto** that lets me do the safe steps by myself. I'll still stop and ask before anything risky: spending money, deleting stuff, or putting anything online. You can switch it back any time, the same way."
+1. "Look right under the box where you type. There's a row of small buttons."
+2. "One of them says **Manual** (or **Ask**). That's the mode button. Click it."
+3. "Pick **Auto**. (No Auto? Pick **Accept edits**.)"
+4. "Done. You can walk away now. I'll keep going."
+If they say no, respect it, and say: "OK. You'll get a lot of Allow boxes, so stay close."
+**Nudge again** if Allow boxes have popped up 3 times in a row: "Tip: switching to **Auto** stops these boxes. Want me to show you where?" (Ask at most twice per build.)
 
 **Apple's installer pops up (git / developer tools)**
 "Click **Install**. Then **Agree**. It's free, from Apple, and takes 5 to 10 minutes. Leave it running and keep answering my questions."

@@ -48,9 +48,24 @@ This lets you plan ideas in normal Claude chat, even on your phone, before build
 
    `/new-build a page where my friends vote on movie night`
 
-3. The first time, it asks a few setup questions. When it asks **"Have you used Claude Code before?"**, pick **Never**. Then it walks you through everything one tiny step at a time. It also offers a free **starter pack** of add-ons that make your builds better. Pick **Install all**. If one won't install by itself, it shows you exactly where to click.
+3. The first time, it asks a few setup questions. When it asks **"Have you used Claude Code before?"**, pick **Never**. Then it walks you through everything one tiny step at a time. Say yes when it offers to teach you as you go: you'll learn how this stuff works while you build. It also offers a free **starter pack** of add-ons that make your builds better. Pick the one it recommends. If one won't install by itself, it shows you exactly where to click.
 4. Answer the questions. It explains every **Allow** box before you click.
-5. When it shows you the plan and you say OK, it tells you how to let it run by itself. Then walk away.
+5. When it shows you the plan and you say OK, it asks you to switch to **Auto**. Say yes. (Under the typing box, click the button that says **Manual**, pick **Auto**.) That lets it work without asking you every two seconds. It still asks before spending money, deleting, or putting anything online.
+6. Leave your Mac **open and plugged in**, and walk away. If it needs you, a pop-up shows on your screen.
+
+**Your first build: start tiny.** Something you can finish tonight beats a giant idea. Good first ones: a page that picks a random restaurant for you and your friends, a tracker for your workouts, a countdown page for a trip.
+
+## Things you can say to Claude
+Normal sentences work. These are handy:
+- **undo that**: takes back the last change (it saves after every step, so you can't break anything)
+- **explain that simply**: no tech words
+- **show me** / **open my app**: see what it built
+- **what did you just do?**
+- **make it look nicer**
+- **I'm stuck**
+- **save my spot, I'm done for today**
+
+To stop it mid-step: press **Esc** or click the stop button, then type what you want instead.
 
 ## Getting updates later
 Do Step 3 again with a fresh download. Your settings are saved somewhere else, so nothing is lost.
