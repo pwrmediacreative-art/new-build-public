@@ -4,6 +4,8 @@ Turn an idea into a finished, working build on your own computer, without writin
 
 You type `/new-build` and your idea. It asks you a few clickable questions (about 15 minutes), makes a project folder, and builds it step by step. It checks its own work after every step, tests the finished build, and shows you it works. You can walk away while it builds.
 
+**Never used Claude Code?** Read [START-HERE.md](START-HERE.md) instead. It takes you from zero to your first build, one step at a time.
+
 ## What it does
 - **Checks the idea first:** build it now, save it for later, or add it to a project you already have.
 - **Asks questions** until nothing is a guess, then cuts the idea down to a first version that works.
@@ -11,6 +13,7 @@ You type `/new-build` and your idea. It asks you a few clickable questions (abou
 - **Walks you through any accounts and keys** the idea needs, and tests that each one works before building.
 - **Builds in phases,** saving after each one so nothing is lost. If you hit a usage limit, it picks up where it left off.
 - **Proves it works:** opens the app in your browser, does a real test run of a bot, or runs a pretend customer through an automation.
+- **Walks beginners through every step,** including getting any key a build needs, one click at a time (the new-build-help skill).
 - **Draws a simple map** of how your project fits together.
 - **Offers** to walk you through putting it online. Nothing goes online, gets deleted or costs money without your OK.
 
@@ -22,7 +25,7 @@ You type `/new-build` and your idea. It asks you a few clickable questions (abou
 ## Install
 In Claude Code, type these two lines, one at a time:
 ```
-/plugin marketplace add pwrmediacreative-art/new-build
+/plugin marketplace add pwrmediacreative-art/new-build-public
 /plugin install new-build@new-build
 ```
 Then close and reopen Claude Code, and type:
@@ -46,4 +49,4 @@ In Claude Code, type:
 Then reopen Claude Code. Your settings are kept in `~/.new-build/` on your Mac, outside the plugin, so updates never erase them.
 
 ## Report a problem
-Open an issue at **github.com/pwrmediacreative-art/new-build/issues**. Say what you typed, what you expected, and what happened instead. Never include your keys.
+Open an issue at **github.com/pwrmediacreative-art/new-build-public/issues**. Say what you typed, what you expected, and what happened instead. Never include your keys.

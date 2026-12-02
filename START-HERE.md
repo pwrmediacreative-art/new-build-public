@@ -1,0 +1,58 @@
+# Start here (never used Claude before? perfect)
+
+You'll type your idea. Claude asks you some easy click-the-answer questions. Then it builds the thing on your Mac while you do something else. No code.
+
+Setup takes about 15 minutes, one time. Do one step, then the next.
+
+---
+
+## Step 1. Get Claude Pro (the paid plan)
+1. Go to **claude.ai** and make an account.
+2. Go to **claude.ai/upgrade**. Pick **Pro**. (Check the price there. You can cancel any time.)
+
+Why: the building part (called Claude Code) only works on a paid plan.
+
+## Step 2. Get the Claude app on your Mac
+1. Go to **claude.ai/claude-code/desktop-download?platform=mac**. It downloads the Mac app.
+2. Open the file. Drag **Claude** into **Applications**.
+3. Open **Claude** from Applications. Sign in with the same account.
+
+## Step 3. Turn on the builder (one copy-paste)
+1. Click this link. It downloads one file: **https://github.com/pwrmediacreative-art/new-build-public/archive/refs/heads/main.zip**
+   Open **Downloads**. Double-click **new-build-public-main.zip**. A **new-build-public-main** folder appears.
+2. In the Claude app, click **Code** at the top of the left sidebar.
+3. Under the typing box, click the first button. Pick the top choice under **Local**.
+4. Click the folder button next to it. Pick **Open folder…**. Pick the **new-build-public-main** folder. Click **Open**.
+5. Copy this whole message, paste it in the typing box, and press Enter:
+
+   > Install the skills in this folder for me. Copy every folder inside `skills` into `~/.claude/skills/` (make that folder if it's missing). Don't change anything else. Then tell me in one line to quit and reopen the app.
+
+6. If a box asks to **Allow**, click **Allow**. (It's just copying files into Claude's skills folder.)
+7. Press **Cmd + Q** to quit Claude. Open it again.
+
+## Step 4 (optional). The planner for your phone
+This lets you plan ideas in normal Claude chat, even on your phone, before building.
+1. On **claude.ai**, open **Settings**, then **Capabilities**. Turn on **Code execution and file creation**.
+2. Go to **Customize**, then **Skills**. Click **+**, then **Create skill**, then **Upload a skill**.
+3. Pick **plan-new-build.zip** from the new-build-public-main folder.
+4. Now in any chat, say "plan a new build: <your idea>".
+
+## Step 5. Build your first thing
+1. In the Claude app, click **Code**. Open any folder (the new-build-public-main folder is fine).
+2. Type `/new-build` and your idea. Example:
+
+   `/new-build a page where my friends vote on movie night`
+
+3. The first time, it asks a few setup questions. When it asks **"Have you used Claude Code before?"**, pick **Never**. Then it walks you through everything one tiny step at a time.
+4. Answer the questions. It explains every **Allow** box before you click.
+5. When it shows you the plan and you say OK, it tells you how to let it run by itself. Then walk away.
+
+## Getting updates later
+Do Step 3 again with a fresh download. Your settings are saved somewhere else, so nothing is lost.
+
+## If you get stuck
+Type **"I'm stuck"**. It'll slow down and walk you through it.
+If it says **usage limit**: nothing broke. Come back when it resets, open the project folder in **Code**, and type `/new-build`. It picks up right where it stopped.
+
+## Keys (passwords for robots)
+Some ideas need an account somewhere else, like a payment site or an AI service. Claude walks you through getting each key, one click at a time, and tells you first if anything costs money. You paste keys into a small file it opens for you. Never paste them into the chat.

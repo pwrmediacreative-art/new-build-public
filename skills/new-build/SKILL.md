@@ -19,16 +19,27 @@ This file is the same for every AI tool. If your tool has its own notes file nex
 - **Never** delete files (move them to `_archive/` in the project instead), put anything online, publish, or spend money without the user's OK for that exact action.
 - **Keys** (passwords, API keys, tokens) go only in the project's `keys.env`. Never print them, never paste them into chat, never save them into a save point.
 - **Save usage.** Read only what you need. Don't repeat work. Keep checks short.
+- **Beginner help.** If settings have `"beginner": true`, use the **new-build-help** skill for every step the user does with their own hands (keys, installs, permission boxes, opening folders). For anyone, use it the moment they seem stuck or confused.
 
 ## Step 0. Settings and the right mode
 
 1. Read the settings file `~/.new-build/settings.json`. If it doesn't exist, run first-time setup (`first-run.md`) and then come back here. If `extra_rules` lists files, read them; they add to these rules.
 2. Check the user can actually run long builds (your tool's notes say how). If not, say so up front, in plain words, before anything else.
 3. Pick the mode:
+   - The current folder (or one the user names) has a **DECISIONS.md** and no build work in PROGRESS.md yet: **Build from a plan** (see below). The planning was already done in Claude chat with plan-new-build.
    - The message starts with `add:` and the current folder has a PROGRESS.md: **Add a feature** (`add-feature.md`).
    - No idea was given, and the current folder (or one the user names) has a PROGRESS.md: **Continue a build** (see "Picking back up" below).
    - No idea was given and there's no PROGRESS.md here: ask one clickable question: "What's your idea?" (they type it), or continue one of the 3 most recently changed projects in the projects folder that have a PROGRESS.md.
    - Otherwise: **New idea** (Steps 1 to 8).
+
+## Build from a plan
+
+The folder was written by **plan-new-build** in Claude chat: DECISIONS.md, PLAN.md, BUILD_PROMPT.md, QUESTIONS.md, SETUP.md and keys.env.
+
+- **Don't re-grill.** Everything in DECISIONS.md is settled and locked. Skip New-idea Steps 1 to 7.
+- Read BUILD_PROMPT.md and follow it. Its phases, test lists, stop line and rules come first; this file fills in anything it doesn't say.
+- Only ask about **genuinely new findings**: something unclear, or something on the computer that contradicts DECISIONS.md. Write each one to QUESTIONS.md (the question, why it matters, your recommended answer), skip that item, and keep going with everything else. Ask them in one batch, never one at a time.
+- Add any missing files from `templates/` (PROGRESS.md, FIX_LATER.md, SPEND.md, SKILLS_LOG.md, .gitignore) and start save points. Then run the Build loop.
 
 ## New idea
 
@@ -40,24 +51,46 @@ Read `_projects.md` and `_ideas.md` in the projects folder (from settings), and 
 - **Hand it to <channel skill>**: only if settings name a `channel_skill`, that skill is installed (its name may have a prefix, like `something:autonomous-channel-builder`), and the idea is a YouTube, Instagram or TikTok channel bot.
 - **Save for later**: add a dated line to `_ideas.md` and stop. Build nothing.
 
-Only "Build it" (or "build new, reusing parts") continues with Steps 2 to 8 here. Every other choice ends this new-idea run.
+Only "Build it" (or "build new, reusing parts") continues with Steps 1b to 8 here. Every other choice ends this new-idea run.
+
+### 1b. Type, smallest real test, kill rule
+Ask the **type**: Business / paid offer, Content channel / bot, Tool for the user, or Client / free / open-source. Then propose a test and a kill rule made for THIS project, and get the user's OK. The test comes **before** any deep planning, so no time is spent planning an idea nobody wants.
+
+| Type | Smallest real test | Proof that counts | Kill rule (ask first, park on yes) |
+|---|---|---|---|
+| Business / paid offer | The cheapest way to ask for money before the full build: a page with checkout or deposit, 10 direct asks, a pre-sale, or doing it by hand for 1 customer | **Money or a paid deposit only.** Signups, likes and comments don't count | No paying customer within 60 days OR $500 spent |
+| Content channel / bot | A small batch of real posts | An early signal set for that channel and platform, checked at day 30 | No growth by day 90 |
+| Tool for the user | No test | — | Unused for 3 weeks |
+| Client / free / open-source | No test | — | The person it's for stops using it for 3 weeks |
+
+**First milestone ladder** (business and content): before the big target, set 2–3 small rungs with dates, so there's an early signal long before the kill rule. Business: first paying customer → a small repeat number (e.g. 5 customers or $500/mo) → the real target. Content: first post that clearly beats the channel's average → the day-30 signal → the money target. Put the ladder in SUCCESS.md.
+
+**The 4 moves** (money projects): when a rung is missed or hit early, recommend exactly one, naming the trigger, the move, the cost and the re-check date, and wait for the user's yes. (1) **Kill/park:** stop it and its spending, park it with a reason and a revive rule, never delete. (2) **Fix one named thing:** change exactly one thing, re-check by a date. (3) **Pause:** wrong timing, freeze until a date. (4) **Double down:** it's working, recommend more cap, agent time or reach.
+
+Spell out the test: what gets made, who sees it, the exact ask, what passes, the end date and the cost (which counts toward the money brake). Physical products also need a sample and a safety/compliance check before any sale. If the test fails or a rung is missed, recommend one of the 4 moves. Never build anyway without the user's clear yes. Parking never deletes anything.
 
 ### 2. Questions in rounds
-Work out every decision the build needs: who it's for, what it must do, what it looks like, where data comes from, what it costs, what accounts it needs. Ask the ones you can ask now, in one round, with recommendations. Then ask the next round based on the answers. Stop when nothing is a guess. Usually 2 to 4 rounds.
+Work out every decision the build needs: who it's for, what it must do, what it looks like, where data comes from, what it costs, what accounts it needs. Ask the ones you can ask now, in one round, with recommendations. Then ask the next round based on the answers. Stop when nothing is a guess. Usually 2 to 4 rounds. If the user skips a question or says "no preference", ask it again. Don't pick for them.
+
+Then:
+- **Say it back** in a few lines and ask "Did I get it right?" until it's yes.
+- **Contradiction check:** compare every answer with every other answer and with the user's rules. Ask about each clash.
+- **Gap check:** what would stall the build (computer asleep, usage limits, missing access, wrong order of steps), what would flood the user with pings, and what would make success impossible to measure. Turn each gap into a question or a plan item.
 
 ### 3. First version
 Cut the idea down to the smallest version that really works and is worth using. Show the user what's in the first version and what moves to later phases. Get their OK on the cut.
 
 ### 4. Success
-Write the project's `SUCCESS.md` from `templates/SUCCESS.md`: one finish line and 3 to 5 checkpoints that can be checked by looking at something real, not opinions. Pick the proof type now: **web app**, **bot**, or **automation** (see Finishing).
+Write the project's `SUCCESS.md` from `templates/SUCCESS.md`: the type, the real test and the kill rule from 1b, one finish line and 3 to 5 checkpoints that can be checked by looking at something real, not opinions. Pick the proof type now: **web app**, **bot**, or **automation** (see Finishing).
 
 ### 5. Spending cap
 Suggest the cap from settings. Ask if this project needs a different one. List what could cost money (AI calls, paid services, hosting) with rough monthly costs. Write `SPEND.md` from the template. Every paid call from now on gets a line in SPEND.md.
 
 ### 6. Keys
-List every outside account the idea needs. For each one, walk the user through getting the key, in small numbered steps, one account at a time. The user pastes each key into `keys.env` themselves, not into chat. Then you test each key with the smallest free call you can make, and report "works" or "doesn't work yet" in plain words. **Don't start building until every key works.** If an account costs money to open, that's a spending decision: ask first.
+List every outside account the idea needs. For each one, walk the user through getting the key (follow the key method in **new-build-help**: look up the provider's current steps first, safest key type, test key first), in small numbered steps, one account at a time. The user pastes each key into `keys.env` themselves, not into chat. Then you test each key with the smallest free call you can make, and report "works" or "doesn't work yet" in plain words. **Don't start building until every key works.** If an account costs money to open, that's a spending decision: ask first.
 
 ### 7. Skills
+- If a skill library file exists (for Pierce: `~/dev/_shared/SKILL_LIBRARY.md`), read the rows for this build's moments first. It lists saved skills and tools with their safety flags, and what's per-project vs. everyday. Never install anything it flags. Install per-project skills and code libraries inside this project only.
 - Check the user's installed skills first. Only if they don't cover a need, search for more with find-skills (if it's installed).
 - If a skill obviously fits, use it. If two compete, try both on one small piece and keep the better one.
 - Skills from outside are only suggested: explain in plain words what each does, and install only after the user says yes.
@@ -78,6 +111,10 @@ Show the user the plan in plain words: phases, what each one makes, how you'll p
   2. Update PROGRESS.md: what's done, what's next, anything half-finished.
   3. Run the quick audit (`quick-audit.md`).
   4. Fix blockers now. Log small issues in FIX_LATER.md.
+  5. **Phase report, never a wall of text.** Write `reports/phase-N.md` in exactly this shape: (1) Did it work? one line. (2) Needs you: decisions only the user can make, or "none". (3) Money and usage this phase. (4) Guesses made: should be "none". (5) Test results, pass/fail per line of the phase's test list. (6) Fix-later items. Then show only 3 lines: worked or not, how many items need the user, and the report's path. The user can ask a planning chat to "check phase N" (for Pierce: plan-new-build in Claude chat).
+- **Stop, don't guess.** Anything unclear or contradicting the plan goes to QUESTIONS.md and gets skipped. Keep working on everything else, and ask in one batch.
+- **No faking tests.** Never skip, weaken or delete a check or test to make it pass.
+- **Stop lines.** If BUILD_PROMPT.md has a STOP LINE (for example before steps that need the user awake: keys, payment, 2-factor, installs), stop there, write the phase report and open it for the user.
 - **Automatic tests** for anything that handles money, math or customer messages. They rerun after every change. A failing test is a blocker.
 - **Update PROGRESS.md after every step,** not just every phase, so any new session can continue.
 - **Pinging the user** (method from settings): only when you're truly stuck after trying the obvious fixes, or before a step would go over the spending cap. Say what you need in one or two plain sentences. With the "note" method, write `NEEDS-YOU.md` in the project folder. With a `command`, run it with the message in quotes. While you wait, do any other work that doesn't depend on the answer.
@@ -96,7 +133,7 @@ Show the user the plan in plain words: phases, what each one makes, how you'll p
 
 ## Picking back up
 
-If a session ends (a usage limit, a closed window, a crash), the next session reads the project's PROGRESS.md and continues from where it says. Never start over. Check the last save point and the files to confirm PROGRESS.md is right, then continue the build loop. If something half-finished looks broken, go back to the last save point for that piece, then redo it.
+If a session ends (a usage limit, a closed window, a crash), the next session reads the project's PROGRESS.md and continues from where it says. If the folder has a DECISIONS.md (a planned build), also re-read BUILD_PROMPT.md and DECISIONS.md first: their rules, stop lines and phase order still come first. Never start over. Check the last save point and the files to confirm PROGRESS.md is right, then continue the build loop. If something half-finished looks broken, go back to the last save point for that piece, then redo it.
 
 ## Projects that are live and have logins
 

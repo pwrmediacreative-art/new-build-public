@@ -16,7 +16,7 @@ grep -oE '"(organizationType|billingType)": *"[^"]*"' ~/.claude.json
 - Nothing, or a free plan: tell the user up front that /new-build needs a paid plan, and stop.
 
 ## Skills
-Use the Skill tool. Names: `impeccable`, `frontend-design:frontend-design` (or `frontend-design`), `find-skills`, `new-build:project-map`, plus whatever `audit_skill` and `channel_skill` say in settings. A skill installed during this session may only show up in the next one. If so, say so and use the backup.
+Use the Skill tool. Names: `impeccable`, `frontend-design:frontend-design` (or `frontend-design`), `find-skills`, `new-build:project-map` and `new-build:new-build-help` (just `project-map` and `new-build-help` when installed as personal skills in `~/.claude/skills/`), plus whatever `audit_skill` and `channel_skill` say in settings. A skill installed during this session may only show up in the next one. If so, say so and use the backup.
 
 Installing frontend-design (after the user's yes):
 ```bash

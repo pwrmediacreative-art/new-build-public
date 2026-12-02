@@ -16,11 +16,12 @@ Check for each of these, quietly, and only mention what's missing:
 
 While tools install, carry on with the questions below.
 
-## 3. Ask (one round, clickable, recommended first)
+## 3. Ask (clickable, recommended first; questions 1-4 in one round, then 5)
 1. **Where should projects live?** Suggest `~/Projects`. Other options: `~/Documents/Projects` (warn it may sync to iCloud), or a folder they name.
 2. **How should I reach you when a build needs you?** Recommended: a note in the project folder (`NEEDS-YOU.md`). Other option: a Telegram message. That takes about 3 more minutes; see "Telegram" below.
 3. **Default monthly spending cap per project?** Recommended: $20. Others: $10, $50, $0 (free services only).
 4. **Do you write code yourself?** Recommended: No (everything is explained in plain words). Other: Yes (shorter, more technical updates).
+5. **Have you used Claude Code before?** Options: "Never, walk me through everything" (sets `beginner: true`: every hands-on step comes one tiny step at a time, via the new-build-help skill), "A little", "Yes, I'm comfortable". If they pick Never, use new-build-help's caveman voice for the rest of setup too.
 
 ## 4. Helper skills (ask once, install from their makers)
 Explain each in one line, and say that each one comes straight from the people who made it:
@@ -39,6 +40,7 @@ Write `~/.new-build/settings.json`:
   "ping": { "method": "note" },
   "spend_cap_usd_month": 20,
   "user_codes": false,
+  "beginner": false,
   "host": "vercel",
   "audit_skill": null,
   "channel_skill": null,
@@ -54,8 +56,8 @@ This file lives outside the plugin, so updates never erase it. To change a setti
 1. In Telegram, message **@BotFather**, send `/newbot`, and pick any name. BotFather replies with a key.
 2. Create `~/.new-build/keys.env` with two empty lines, `TELEGRAM_BOT_TOKEN=` and `TELEGRAM_CHAT_ID=`, and open it for the user. They paste the key after `TELEGRAM_BOT_TOKEN=` and save. They never paste it in chat.
 3. The user sends their new bot any message, such as "hi".
-4. Run `bash <plugin folder>/setup/telegram-ping.sh --setup`. It finds the chat ID and sends a test message. Ask the user to confirm it arrived.
-5. Set `"ping": { "method": "telegram", "command": "bash <plugin folder>/setup/telegram-ping.sh" }`, using the real folder path.
+4. Run `bash <script>/telegram-ping.sh --setup`, where `<script>` is `<plugin folder>/setup` for a plugin install, or `~/.claude/skills/new-build/setup` for a personal-skills install. It finds the chat ID and sends a test message. Ask the user to confirm it arrived.
+5. Set `"ping": { "method": "telegram", "command": "bash <script>/telegram-ping.sh" }`, using the real folder path from step 4.
 If anything fails, fall back to the note method and say so.
 
 ## Finish
