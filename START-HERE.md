@@ -18,6 +18,11 @@ Why: the building part (called Claude Code) only works on a paid plan.
 3. Open **Claude** from Applications. Sign in with the same account.
 
 ## Step 3. Turn on the builder (one copy-paste)
+**First, accept the invite.** You got an email from GitHub saying you were invited to **new-build-public**.
+- Open it. Click **View invitation**. Click **Accept invitation**.
+- No email? Go to **github.com/notifications** while signed in, or ask your friend to resend it.
+- Stay signed in to GitHub in your web browser. The download link below only works while you're signed in.
+
 1. Click this link. It downloads one file: **https://github.com/pwrmediacreative-art/new-build-public/archive/refs/heads/main.zip**
    Open **Downloads**. Double-click **new-build-public-main.zip**. A **new-build-public-main** folder appears.
 2. In the Claude app, click **Code** at the top of the left sidebar.
