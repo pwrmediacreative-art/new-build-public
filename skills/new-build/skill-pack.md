@@ -15,6 +15,11 @@ The skills that make builds better on any project. Offered once in first-time se
 | **api-and-interface-design** | Keeps the parts of the app talking to each other cleanly | same, with `--skill api-and-interface-design` |
 | **performance-optimization** | Makes slow apps fast | same, with `--skill performance-optimization` |
 | **ci-cd-and-automation** | Sets up automatic checks every time something changes | same, with `--skill ci-cd-and-automation` |
+| **security-review** (ECC) | Checks logins, payments, forms and keys so nothing leaks or lets strangers in | `npx -y skills add https://github.com/affaan-m/ECC/tree/main/skills/security-review -g -a claude-code -y` |
+| **click-path-audit** (ECC) | Follows every button to the end to find parts that work alone but break together | `npx -y skills add https://github.com/affaan-m/ECC/tree/main/skills/click-path-audit -g -a claude-code -y` |
+| **production-audit** (ECC) | Before launch, checks "will this break when real people use it?" on your own computer | `npx -y skills add https://github.com/affaan-m/ECC/tree/main/skills/production-audit -g -a claude-code -y` |
+| **safety-guard** (ECC) | Makes Claude stop and ask before risky commands, like deleting everything | `npx -y skills add https://github.com/affaan-m/ECC/tree/main/skills/safety-guard -g -a claude-code -y` |
+| **claude-code-setup** (Anthropic) | Looks at your project and suggests helpful add-ons you wouldn't think of (suggests only, changes nothing) | `claude plugin install claude-code-setup@claude-plugins-official` |
 
 (`npx` rows need Node. If Node is missing, install it first: new-build-help has the walkthrough.)
 
