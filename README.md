@@ -34,6 +34,9 @@ Then close and reopen Claude Code, and type:
 ```
 The first time, it runs a short setup: where to keep projects, how to reach you, your spending cap, and some optional design helpers (installed from the people who made them).
 
+## New Build 2.0 (try it)
+`/new-build-2 <your idea>`: the newer, faster version. Up to 3 rounds of clickable questions, keys and spending limits set up first, a plain working version first, and it isn't "done" until a real person has used it and it still works 14 days later. It only asks about things that are hard to undo; everything else it picks, and shows you the list so you can change it. The original `/new-build` still works the same way.
+
 ## Use it
 - **New idea:** `/new-build a page where my book club votes on the next book`
 - **Keep going after a break:** open Claude Code in the project's folder and type `/new-build`.

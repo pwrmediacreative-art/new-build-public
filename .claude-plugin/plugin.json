@@ -1,6 +1,6 @@
 {
   "name": "new-build",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Turn any idea into a finished, tested build on your computer. Type /new-build <idea>, answer a few questions, walk away.",
   "keywords": [
     "build",
