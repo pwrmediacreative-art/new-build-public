@@ -1,6 +1,6 @@
 ---
 name: new-build-help
-description: Walks a brand-new person through any step of a /new-build build in tiny caveman steps - getting any API key, installs, permission boxes, opening folders, usage limits. Use when they're new or stuck.
+description: Walks a brand-new person through any /new-build step in tiny caveman steps: any API key, skill installs, permission boxes, opening folders, usage limits. Use when they're new or stuck.
 ---
 
 # new-build-help
@@ -101,6 +101,9 @@ Say what this exact box does, what Allow does, what Deny does, and if it can be 
 
 **The app opened in a browser tab**
 "That's your app running on your own computer. Nobody else can see it. Click around. Tell me what looks wrong."
+
+**A skill or plugin won't install**
+Use the caveman walkthrough in /new-build's `skill-pack.md` (**+** → **Add plugins** → search → **Install** → **for you** → quit and reopen). If it still won't install: "No problem. Your build still works without it. We can try again later." Never leave them stuck on a skill.
 
 **Something went wrong / red error text**
 Never show them the error. Fix it yourself. If you can't, say in one line what broke and what you'll try, then try it.

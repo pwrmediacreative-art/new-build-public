@@ -43,7 +43,7 @@ This lets you plan ideas in normal Claude chat, even on your phone, before build
 
    `/new-build a page where my friends vote on movie night`
 
-3. The first time, it asks a few setup questions. When it asks **"Have you used Claude Code before?"**, pick **Never**. Then it walks you through everything one tiny step at a time.
+3. The first time, it asks a few setup questions. When it asks **"Have you used Claude Code before?"**, pick **Never**. Then it walks you through everything one tiny step at a time. It also offers a free **starter pack** of add-ons that make your builds better. Pick **Install all**. If one won't install by itself, it shows you exactly where to click.
 4. Answer the questions. It explains every **Allow** box before you click.
 5. When it shows you the plan and you say OK, it tells you how to let it run by itself. Then walk away.
 

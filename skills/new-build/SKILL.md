@@ -91,7 +91,7 @@ List every outside account the idea needs. For each one, walk the user through g
 
 ### 7. Skills
 - If a skill library file exists (for Pierce: `~/dev/_shared/SKILL_LIBRARY.md`), read the rows for this build's moments first. It lists saved skills and tools with their safety flags, and what's per-project vs. everyday. Never install anything it flags. Install per-project skills and code libraries inside this project only.
-- Check the user's installed skills first. Only if they don't cover a need, search for more with find-skills (if it's installed).
+- Check the user's installed skills first (the starter pack in `skill-pack.md`, if they installed it). If a starter-pack skill would clearly help and isn't installed, offer it (same install steps). Only if they don't cover a need, search for more with find-skills (if it's installed).
 - If a skill obviously fits, use it. If two compete, try both on one small piece and keep the better one.
 - Skills from outside are only suggested: explain in plain words what each does, and install only after the user says yes.
 - Anything with screens: use **Impeccable**. If it isn't installed, use **frontend-design**. If neither is, design carefully yourself and note it in SKILLS_LOG.md.

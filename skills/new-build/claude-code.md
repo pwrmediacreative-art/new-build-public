@@ -18,11 +18,7 @@ grep -oE '"(organizationType|billingType)": *"[^"]*"' ~/.claude.json
 ## Skills
 Use the Skill tool. Names: `impeccable`, `frontend-design:frontend-design` (or `frontend-design`), `find-skills`, `new-build:project-map` and `new-build:new-build-help` (just `project-map` and `new-build-help` when installed as personal skills in `~/.claude/skills/`), plus whatever `audit_skill` and `channel_skill` say in settings. A skill installed during this session may only show up in the next one. If so, say so and use the backup.
 
-Installing frontend-design (after the user's yes):
-```bash
-claude plugin install frontend-design@claude-plugins-official
-```
-If that says the store is missing, run `claude plugin marketplace add anthropics/claude-plugins-official` first.
+Installing skills: follow `skill-pack.md`. In the desktop app the `claude` command may not exist; then use the **+** → **Add plugins** walkthrough in skill-pack.md for the plugin rows.
 
 ## Safe approvals (Step 8 and the build loop)
 Copy `templates/claude-settings.json` to `<project>/.claude/settings.json`. In plain words, it means:

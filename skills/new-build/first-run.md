@@ -23,13 +23,8 @@ While tools install, carry on with the questions below.
 4. **Do you write code yourself?** Recommended: No (everything is explained in plain words). Other: Yes (shorter, more technical updates).
 5. **Have you used Claude Code before?** Options: "Never, walk me through everything" (sets `beginner: true`: every hands-on step comes one tiny step at a time, via the new-build-help skill), "A little", "Yes, I'm comfortable". If they pick Never, use new-build-help's caveman voice for the rest of setup too.
 
-## 4. Helper skills (ask once, install from their makers)
-Explain each in one line, and say that each one comes straight from the people who made it:
-- **Impeccable** makes screens look professional. `npx -y skills add pbakaus/impeccable --skill impeccable -g -a claude-code -y`
-- **find-skills** finds an extra skill mid-build when one would help. `npx -y skills add vercel-labs/skills --skill find-skills -g -a claude-code -y`
-- **frontend-design** is a backup design helper. See your tool's notes for how to install it.
-
-First check which are already installed: look at the list of skills your tool shows you (names may have a prefix, like `something:impeccable`). Only offer the missing ones, recommending all of them, in one question. Install only the ones the user says yes to, all at once. They need Node, so wait for Node to finish installing first. If one fails to install, note it in the settings file and carry on: /new-build still works without them. If anything new was installed, tell the user to close and reopen the window once, at the very end of setup.
+## 4. Starter skill pack (ask once, install from their makers)
+Follow `skill-pack.md` (next to this file): one clickable question (Install all / Let me pick / Skip), install automatically, and walk the user through by hand, caveman style, only for any that can't install automatically. A failed install never blocks setup. The `npx` installs need Node, so wait for Node to finish first. If anything new was installed, tell the user to quit and reopen the app once, at the very end of setup.
 
 ## 5. Save
 Write `~/.new-build/settings.json`:
@@ -46,7 +41,7 @@ Write `~/.new-build/settings.json`:
   "channel_skill": null,
   "extra_rules": [],
   "live_rules_extra": [],
-  "helper_skills": { "impeccable": true, "find-skills": true, "frontend-design": true }
+  "helper_skills": { "superpowers": true, "mattpocock-skills": true, "frontend-design": true, "impeccable": true, "find-skills": true, "constraint-driven-development": true, "api-and-interface-design": true, "performance-optimization": true, "ci-cd-and-automation": true }
 }
 ```
 Create the projects folder, plus `_projects.md` ("# My projects", one line per project) and `_ideas.md` ("# Ideas for later") inside it if they're missing.
