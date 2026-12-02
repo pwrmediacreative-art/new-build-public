@@ -96,6 +96,9 @@ Say what this exact box does, what Allow does, what Deny does, and if it can be 
 **"Usage limit reached"**
 "Nothing broke. Your Claude plan needs a short break. It tells you when it resets. When it does, open the project (see 'Opening Claude Code in a project') and type `/new-build`. Everything is saved."
 
+**Shrinking the chat to save usage (/compact)**
+"Click in the typing box. Type `/compact` and press **Enter**. Wait a few seconds. It shrinks our chat so each step costs less. Nothing you built gets lost."
+
 **"Close and reopen the app"**
 "Press **Cmd + Q** to fully quit Claude. Open it again from Applications. Then click **Code** and open the project."
 

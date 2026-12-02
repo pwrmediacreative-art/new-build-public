@@ -18,8 +18,11 @@ The skills that make builds better on any project. Offered once in first-time se
 
 (`npx` rows need Node. If Node is missing, install it first: new-build-help has the walkthrough.)
 
+## Light pack (for Pro plans / usage saver)
+Every installed plugin adds a little to every message, so with usage saver on, recommend only the skills that pay for themselves: **Impeccable**, **frontend-design** and **find-skills**. They are small: only their one-line descriptions sit in every message until a build actually uses them. Offer the full pack as the second choice, and say plainly: "The full pack makes builds a bit smarter but uses up your 5-hour limit faster."
+
 ## How to offer it
-One clickable question: **Install all (Recommended)** / **Let me pick** / **Skip for now**. Say: "These are free add-ons that make your builds better. They come straight from the people who made them. Takes about 2 minutes. You can remove any of them later." First check which are already installed (names may have a prefix, like `superpowers:brainstorming`) and only offer the missing ones.
+One clickable question: **Install all (Recommended)** / **Let me pick** / **Skip for now**. With usage saver on: **Light pack (Recommended)** / **Full pack** / **Let me pick** / **Skip for now**. Say: "These are free add-ons that make your builds better. They come straight from the people who made them. Takes about 2 minutes. You can remove any of them later." First check which are already installed (names may have a prefix, like `superpowers:brainstorming`) and only offer the missing ones.
 
 ## How to install (try in this order, quietly)
 1. **Automatic.** Run the commands yourself, all of them, then report one line: "Installed 8 of 9."

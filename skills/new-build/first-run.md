@@ -16,6 +16,9 @@ Check for each of these, quietly, and only mention what's missing:
 
 While tools install, carry on with the questions below.
 
+## 2b. Usage saver (decide quietly from the plan check)
+If the plan check shows **Pro** (`claude_pro`), set `usage_saver: true` and tell the user in one plain line: "You're on the $20 plan, so I'll work in a way that saves your usage: cheaper helpers for simple steps, short messages, and only the add-ons you need." On Max, Team or Enterprise, leave it off. Either way the user can switch it later ("turn usage saver on/off").
+
 ## 3. Ask (clickable, recommended first; questions 1-4 in one round, then 5)
 1. **Where should projects live?** Suggest `~/Projects`. Other options: `~/Documents/Projects` (warn it may sync to iCloud), or a folder they name.
 2. **How should I reach you when a build needs you?** Recommended: a note in the project folder (`NEEDS-YOU.md`). Other option: a Telegram message. That takes about 3 more minutes; see "Telegram" below.
@@ -36,6 +39,7 @@ Write `~/.new-build/settings.json`:
   "spend_cap_usd_month": 20,
   "user_codes": false,
   "beginner": false,
+  "usage_saver": false,
   "host": "vercel",
   "audit_skill": null,
   "channel_skill": null,

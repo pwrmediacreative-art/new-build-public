@@ -55,6 +55,9 @@ This lets you plan ideas in normal Claude chat, even on your phone, before build
 ## Getting updates later
 Do Step 3 again with a fresh download. Your settings are saved somewhere else, so nothing is lost.
 
+## Saving your usage
+On the $20 plan you get a limit that resets every 5 hours. The builder notices and saves usage by itself: it uses cheaper helpers for easy steps and keeps messages short. If it tells you to type `/compact`, do it. That shrinks the chat so the next step costs less.
+
 ## If you get stuck
 Type **"I'm stuck"**. It'll slow down and walk you through it.
 If it says **usage limit**: nothing broke. Come back when it resets, open the project folder in **Code**, and type `/new-build`. It picks up right where it stopped.

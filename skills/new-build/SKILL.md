@@ -19,6 +19,7 @@ This file is the same for every AI tool. If your tool has its own notes file nex
 - **Never** delete files (move them to `_archive/` in the project instead), put anything online, publish, or spend money without the user's OK for that exact action.
 - **Keys** (passwords, API keys, tokens) go only in the project's `keys.env`. Never print them, never paste them into chat, never save them into a save point.
 - **Save usage.** Read only what you need. Don't repeat work. Keep checks short.
+- **Usage saver.** If settings have `"usage_saver": true`, follow `usage-saver.md` for the whole run (cheaper helper agents for simple steps, read less, write less, phases sized to the 5-hour limit). It never skips a check.
 - **Beginner help.** If settings have `"beginner": true`, use the **new-build-help** skill for every step the user does with their own hands (keys, installs, permission boxes, opening folders). For anyone, use it the moment they seem stuck or confused.
 
 ## Step 0. Settings and the right mode
