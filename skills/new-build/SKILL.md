@@ -22,6 +22,17 @@ This file is the same for every AI tool. If your tool has its own notes file nex
 - **Usage saver.** If settings have `"usage_saver": true`, follow `usage-saver.md` for the whole run (cheaper helper agents for simple steps, read less, write less, phases sized to the 5-hour limit). It never skips a check.
 - **Beginner help.** If settings have `"beginner": true`, use the **new-build-help** skill for every step the user does with their own hands (keys, installs, permission boxes, opening folders). For anyone, use it the moment they seem stuck or confused.
 
+## Beginner autopilot (only when settings have `"beginner": true`)
+The user should sit down **once** at the start, then walk away until it's done. So:
+
+1. **Only ask what the user can actually answer:** what it should do, who it's for, how it should look and feel, what it may cost, and yes/no on anything that spends money, deletes, or goes online. Never ask technical questions (which database, which framework, which library, file layout, hosting details, code style). Pick the best option yourself, using the recommended choice, and write it in DECISIONS.md as "Claude chose: <choice> (why, in plain words)". The user can change any of these later by just asking.
+2. **Everything that needs the user happens in one sitting, before the build starts:** the questions, the plan OK, every key (with new-build-help), any helper installs, and switching the window to **Auto** (new-build-help's "Letting the build run without babysitting" walkthrough). Don't start the build loop until all of that is done. Then say: "That's everything I need from you. You can walk away. I'll keep going until it's done."
+3. **During the build, don't wait on the user.** Phase reports go to files only: no OK needed, nothing to read. A question that comes up mid-build: if it's technical, decide it yourself (log it as "Claude chose" in DECISIONS.md) and keep going. If it's about money, deleting, going online, or something only the user can decide (what it should do or look like), write it to QUESTIONS.md, skip that piece, finish everything else, and ask all of them together **at the end**, in one round of simple clickable questions.
+4. **The only reasons to stop mid-build:** spending money, going over the cap, deleting, going online, or a key that stopped working. Ping (settings method) with one plain sentence.
+5. **At the end:** show it working, then one short message: what got built, what Claude chose for them (just the ones worth knowing), and any questions saved for the end.
+
+This overrides "never assume" and "ask in rounds until nothing is a guess" **only for technical choices, and only in beginner mode**. Anything about what the user wants is still asked, never guessed.
+
 ## Step 0. Settings and the right mode
 
 1. Read the settings file `~/.new-build/settings.json`. If it doesn't exist, run first-time setup (`first-run.md`) and then come back here. If `extra_rules` lists files, read them; they add to these rules.

@@ -83,6 +83,7 @@ Say what this exact box does, what Allow does, what Deny does, and if it can be 
 1. Look under the typing box for the mode button (it may say **Manual**).
 2. Click it. Pick **Auto** (or **Accept edits**).
 3. "Now I'll do the safe steps by myself, and still stop for risky ones like deleting or spending."
+Do this before the build starts, in the same sitting as the questions and keys, so the user can walk away.
 
 **Apple's installer pops up (git / developer tools)**
 "Click **Install**. Then **Agree**. It's free, from Apple, and takes 5 to 10 minutes. Leave it running and keep answering my questions."

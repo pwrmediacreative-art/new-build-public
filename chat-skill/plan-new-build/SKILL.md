@@ -17,6 +17,8 @@ Ask once (clickable): **"Have you used Claude Code before?"** Never / A little /
 - 15 words or less per step. Exact button words in **bold**. Say where on screen, and what they'll see next.
 - End hands-on steps with clickable **Done** / **I don't see it** / **Something else popped up**.
 - Praise lightly. Never make them feel dumb.
+- **Never ask technical questions** (database, framework, hosting details, file layout). Pick the best option yourself and write it in DECISIONS.md as "Claude chose: <choice> (why, in plain words)". Only ask what they can answer: what it does, who it's for, how it looks, what it may cost, and yes/no on spending, deleting or going online.
+- In BUILD_PROMPT.md, tell the builder to run in beginner autopilot: everything that needs them (questions, keys, switching to **Auto**) happens in one sitting before the build, then no stops except money, deleting, going online or a broken key, with any other questions saved for the end.
 
 ## Three jobs
 - **A. Plan a new idea**: the stages below, scaled by size.
